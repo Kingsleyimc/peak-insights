@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="pages-css/business.css">
+    <link rel="stylesheet" href="pages-css/media-business.css">
+    <script type="text/javascript"
+      src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+    </script>
+    <script type="text/javascript">
+      (function(){
+        emailjs.init({
+          publicKey: "4B1c9vkwxouk9qeip",
+        });
+      })();
+    </script>
+    <title>Business Health Diagnostic</title>
+  </head>
+  <body>
+    <nav class="fixed">
+      <header class="header">
+        <div class="header-section">
+          <div class="header-text"><a href="../peak.html">PEAKINSIGHTS</a></div>
+          <nav class="nav-bar">
+            <ul>
+              <li><a id="business-checkup" href="business-health.html">Business Health Diagnosis</a></li>
+              <li><a id="about-us" href="about.html">About Us!</a></li>
+              <li><a id="our-service" href="our-services.html">Our Services</a></li>
+              <li><a id="our-team" href="our-team.html">Our Team</a></li>
+            </ul>
+            <div class="nav-icon">☰</div>
+          </nav>
+        </div>
+      </header>
+      <div class="pop-up">
+        <a href="about.html">About Us!</a>
+        <a href="business-health.html">Business Health</a>
+        <a href="our-services.html">Our Services</a>
+        <a href="our-team.html">Our Team</a>
+      </div>
+    </nav>
+    <main>
+      <div class="main-cont">
+        <div class="container">
+          <h1>Business Health Diagnostic</h1>
+          <div class="swiper">
+            <div class="swiper-wrapper" id="swiperWrapper">
+            </div>
+            <div class="swiper-pagination"></div>
+          </div>
+        </div>
+        <div class="email-container" id="email-container">
+          <h2>Get your results</h2>
+          <p>Enter your email address:</p>
+          <input type="email" id="emailInput" name="email" placeholder="your.email@example.com" autocomplete="email"> 
+          <div>
+            <button class="send-results-btn" onclick="validateEmail()">Send Results</button>
+          </div>
+          <p class="error-pop-up" id="error-pop-up">Failed to send email. Please try again</p>
+        </div>
+        <div class="result-sent-container" id="result-sent-container">
+          <h2>Result Sent!</h2>
+          <p>Check your email for your business health diagnostic results.</p>
+          <button class="start-over">Take Assessment Again</button>
+        </div>
+      </div>
+      <!---->
+      <section class="cta-section">
+        <h3 class="cta-header">Ready to Transform Your Business?</h3>
+        <p class="cta-text-body">
+          Let's shape the future of your business together. Contact us today to discover how we can help you achieve peak performance.
+        </p>
+
+        <!-- CTA Button -->
+        <div class="cta-container" id="bookCallBtn">Schedule Consultation</div>
+
+        <!-- Calendly Popup -->
+        <div class="popup-overlay" id="popupOverlay">
+          <div class="popup-container">
+            <button class="close-btn" id="closeBtn">&times;</button>
+            <iframe
+              class="calendly-iframe"
+              id="calendlyIframe"
+              src=""
+              frameborder="0">
+            </iframe>
+          </div>
+        </div>
+      </section>
+
+      <!---->
+      <section class="footer">
+        <div class="footer-info">
+          <div>
+            <div class="footer-peak-insights">Peak-Insights</div>
+            <div class="footer-text">Premier management consulting firm empowering businesses to achieve excellence through strategic guidance and innovative solutions.</div>
+            <div class="email-section">
+              <div class="messaage-icon"><i class="fa-regular fa-envelope"></i></div>
+              <div class="footer-text">info@peak-insights.co.ke</div>
+            </div>
+          </div>
+          <div>
+            <div class="footer-header">Services</div>
+            <ul class="footer-text">
+              <li><a href="../services/strategy-consulting.html">Strategy Consulting</a></li>
+              <li><a href="../services/develop-advisory.html">Development Advisory</a></li>
+              <li><a href="../services/family.html">Family Business Consulting</a></li>
+              <li><a href="../services/accounting.html">Accounting Services</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-header">Company</div>
+            <ul class="footer-text">
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="our-team.html">Our Team</a></li>
+              <li><a href="../services/develop-advisory.html">Careers</a></li>
+              <li><a href="https://wa.me/2349041330912">Contact</a></li>        
+            </ul>
+          </div>
+        </div>
+        <div class="footer-copyrights">© 2025 PeakInsights. All rights reserved.</div>
+      </section>
+    </main>
+    <a class="WhatsApp-icon" href="https://wa.me/2349041330912">💬 WhatsApp</a>
+
+    <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+<script>
+  const bookCallBtn = document.getElementById('bookCallBtn');
+  const popupOverlay = document.getElementById('popupOverlay');
+  const closeBtn = document.getElementById('closeBtn');
+  const calendlyIframe = document.getElementById('calendlyIframe');
+
+  // Your Calendly link:
+  const calendlyURL = 'https://calendly.com/chuemm10000/30min';
+
+  bookCallBtn.addEventListener('click', () => {
+    calendlyIframe.src = calendlyURL;
+    popupOverlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  });
+
+  closeBtn.addEventListener('click', () => {
+    popupOverlay.classList.remove('active');
+    calendlyIframe.src = '';
+    document.body.style.overflow = 'auto';
+  });
+
+  popupOverlay.addEventListener('click', (e) => {
+    if (e.target === popupOverlay) {
+      popupOverlay.classList.remove('active');
+      calendlyIframe.src = '';
+      document.body.style.overflow = 'auto';
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && popupOverlay.classList.contains('active')) {
+      popupOverlay.classList.remove('active');
+      calendlyIframe.src = '';
+      document.body.style.overflow = 'auto';
+    }
+  });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    <script src="pages-js/app.js"></script>
+    <script src="pages-js/send-result.js"></script>
+    <script src="../js/about.js"></script>
+  </body>
+</html>

@@ -1,0 +1,121 @@
+/* XL - LARGE LAPTOPS: 1280PX - 1538PX */
+/* it doesn't break... so we  can skip that part*/
+
+/* LG - SMALL LAPTOPS: 1024px - 1280px */
+
+@media (max-width: 80rem) {
+  /* 1280px = 80 * 60; */
+   html {
+    font-size: 56.25%;
+  }
+
+  .header-section {
+    max-width: 1024px;
+  }
+
+  .header-text a{
+    margin-right: 5rem;
+  }
+
+  .nav-bar{
+    margin-right: 6rem;
+  }
+
+   .nav-bar ul{
+    height: 6rem;
+  }
+}
+
+
+/* MD - TABLETS: 768px - 1024px */
+@media (max-width: 64rem) {
+    /* 64 *16 = 1024px*/
+    html {
+    font-size: 50%;
+  }
+
+  .header-section{
+    max-width: 768px;
+    justify-content: center;
+  }
+  .header-text a {
+    margin-right: 0rem;
+  }
+
+  .nav-bar{
+    margin-right: 0rem;
+  }
+
+  .header{
+    height: 11.6rem;
+  }
+
+  .nav-bar ul{
+    height: 8.6rem;
+  }
+
+  .nav-bar a{
+    display: flex;
+    align-items: center;
+  }
+
+  .container, .email-container, .result-sent-container {
+    padding-top: 11.5rem;
+  }
+}
+
+/* SM - phone landscape: 640px - 768px */
+@media (max-width: 48rem) {
+  html {
+    font-size: 37.5%;
+    /* 7px / 16px = 43.75% */
+  }
+
+  .hero-text{
+    font-size: 3.6rem;
+    line-height: 5.4rem;
+  }
+
+  .nav-bar ul {
+    display: none;
+  }
+
+  .nav-icon{
+    display: inline-block;
+  }
+
+  .nav-bar{
+    height: 5.4rem;
+  }
+
+  .header{
+    height: 8.6rem;
+    padding: 1.6rem;
+    margin: 0 auto;
+  }
+
+  .footer-info{
+    grid-template-columns: 1fr;
+  }
+
+  .hero-subtext {
+    font-size: 2rem;
+    line-height: 3.25rem;
+  }
+
+  .container, .email-container, .result-sent-container {
+    padding-top: 9rem;
+  }
+
+  .btn-container{
+    flex-direction: column;
+  }
+
+}
+
+@media (max-width: 40rem) {
+  .cta-container{
+    width: 100%;
+    justify-content: center; 
+  }
+}
